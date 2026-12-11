@@ -24,8 +24,12 @@ Speed notes (the contest ranks by CPU time):
 
 import os
 
-INPUT_DIR = "/input"
-OUTPUT_DIR = "/output"
+# The sandbox mounts the case at /input and /output in a container; under the
+# local process driver the same mounts arrive as environment variables
+# (MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR), so read the variable first and
+# fall back to the container path.
+INPUT_DIR = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
 # Bit layout of a packed edge: weight in bits 34+, u in bits 17..33, v in
 # bits 0..16. Vertices are < 2**17, weights < 2**62, so fields never overlap.
